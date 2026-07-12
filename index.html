@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NOVA School System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+ 
+  <div class="login-wrap" id="loginView">
+    <div class="login-card">
+      <div class="login-logo">
+        <div class="brand">N</div>
+        <h1>NOVA School System</h1>
+        <p>Sign in to your account</p>
+      </div>
+      <label for="email">Email address</label>
+      <input type="email" id="email" placeholder="admin@nova.so or STU001@nova.so">
+      <label for="password">Password</label>
+      <input type="password" id="password" placeholder="••••••••" onkeydown="if(event.key==='Enter') login()">
+      <button class="btn-primary" onclick="login()">Sign in</button>
+      <div class="error-msg" id="message"></div>
+    </div>
+  </div>
+
+ 
+  <div class="app" id="appView" style="display:none">
+
+    <div class="sidebar" id="adminSidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-brand">
+          <div class="logo-box">N</div>
+          <div class="brand-text">
+            <h2>NOVA</h2>
+            <p>School System</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-section-label">Main</div>
+        <button class="nav-item active" id="nav-dashboard" onclick="showDashboard()">
+          <span class="nav-icon">⬛</span> Dashboard
+        </button>
+        <button class="nav-item" id="nav-students" onclick="showStudents()">
+          <span class="nav-icon">🎓</span> Students
+          <span class="nav-badge" id="sb-count">0</span>
+        </button>
+        <button class="nav-item" id="nav-teachers" onclick="showTeachers()">
+          <span class="nav-icon">👨‍🏫</span> Teachers
+          <span class="nav-badge" id="tb-count">0</span>
+        </button>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-section-label">Academic</div>
+        <button class="nav-item" id="nav-attendance" onclick="showAttendance()">
+          <span class="nav-icon">📋</span> Attendance
+        </button>
+        <button class="nav-item" id="nav-results" onclick="showResults()">
+          <span class="nav-icon">📊</span> Results
+        </button>
+        <button class="nav-item" id="nav-fees" onclick="showFees()">
+          <span class="nav-icon">💰</span> Fees
+        </button>
+        <button class="nav-item disabled">
+          <span class="nav-icon">📁</span> Reports
+        </button>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-section-label">System</div>
+        <button class="nav-item disabled">
+          <span class="nav-icon">⚙️</span> Settings
+        </button>
+      </div>
+
+      <div class="sidebar-footer">
+        <button class="nav-item" onclick="logout()" style="color:#f87171">
+          <span class="nav-icon">🚪</span> Sign out
+        </button>
+      </div>
+    </div>
+
+    <div class="sidebar sidebar-student" id="studentSidebar" style="display:none">
+      <div class="sidebar-header">
+        <div class="sidebar-brand">
+          <div class="logo-box">N</div>
+          <div class="brand-text">
+            <h2>NOVA</h2>
+            <p>Student Portal</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-section-label">Main</div>
+        <button class="nav-item active" id="nav-student-dashboard" onclick="showStudentDashboard()">
+          <span class="nav-icon">⬛</span> Dashboard
+        </button>
+        <button class="nav-item" id="nav-student-attendance" onclick="showMyAttendance()">
+          <span class="nav-icon">📋</span> My Attendance
+        </button>
+        <button class="nav-item" id="nav-student-results" onclick="showMyResults()">
+          <span class="nav-icon">📊</span> My Results
+        </button>
+        <button class="nav-item" id="nav-student-fees" onclick="showMyFees()">
+          <span class="nav-icon">💰</span> My Fees
+        </button>
+      </div>
+
+      <div class="sidebar-footer">
+        <button class="nav-item" onclick="logout()" style="color:#f87171">
+          <span class="nav-icon">🚪</span> Sign out
+        </button>
+      </div>
+    </div>
+
+    <div class="main">
+      <div class="topbar">
+        <div class="topbar-title" id="topbar-title">Dashboard</div>
+        <div class="search-wrap">
+          <span class="search-icon">🔍</span>
+          <input class="search-box" placeholder="Search...">
+        </div>
+        <div class="admin-chip" id="userChip">
+          <div class="admin-avatar" id="chipAvatar">AD</div>
+          <span id="chipName">Admin</span>
+        </div>
+      </div>
+      <div class="content" id="content-area"></div>
+    </div>
+
+  </div>
+
+   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+
+
+ 
+  <script src="script.js"></script>
+</body>
+</html>
+</body>
+</html>
